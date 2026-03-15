@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+.env.*
+.gcp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Data (too large for git)
+data/raw/
+data/curated/
+artifacts/
+*.pt
+*.bin
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing & temp
+.pytest_cache/
+.tmp/
+htmlcov/
+.coverage

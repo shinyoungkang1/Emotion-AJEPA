@@ -1,0 +1,296 @@
+{
+  "version": "0.1.0",
+  "classes": [
+    {
+      "id": "Dataset",
+      "label": "Dataset"
+    },
+    {
+      "id": "Sample",
+      "label": "Sample"
+    },
+    {
+      "id": "MediaAsset",
+      "label": "Media Asset"
+    },
+    {
+      "id": "DiscreteEmotion",
+      "label": "Discrete Emotion"
+    },
+    {
+      "id": "CanonicalEmotion",
+      "label": "Canonical Emotion"
+    },
+    {
+      "id": "AuxiliaryEmotion",
+      "label": "Auxiliary Emotion"
+    },
+    {
+      "id": "AffectDimension",
+      "label": "Affect Dimension"
+    },
+    {
+      "id": "DimensionLevel",
+      "label": "Dimension Level"
+    },
+    {
+      "id": "EmbeddingRun",
+      "label": "Embedding Run"
+    },
+    {
+      "id": "EvaluationRun",
+      "label": "Evaluation Run"
+    }
+  ],
+  "properties": [
+    {
+      "id": "containsSample",
+      "domain": "Dataset",
+      "range": "Sample"
+    },
+    {
+      "id": "hasAsset",
+      "domain": "Sample",
+      "range": "MediaAsset"
+    },
+    {
+      "id": "hasPrimaryEmotion",
+      "domain": "Sample",
+      "range": "CanonicalEmotion"
+    },
+    {
+      "id": "hasAuxiliaryEmotion",
+      "domain": "Sample",
+      "range": "AuxiliaryEmotion"
+    },
+    {
+      "id": "hasValenceLevel",
+      "domain": "Sample",
+      "range": "DimensionLevel"
+    },
+    {
+      "id": "hasArousalLevel",
+      "domain": "Sample",
+      "range": "DimensionLevel"
+    },
+    {
+      "id": "usesEmbeddingRun",
+      "domain": "EvaluationRun",
+      "range": "EmbeddingRun"
+    },
+    {
+      "id": "evaluatesSample",
+      "domain": "EvaluationRun",
+      "range": "Sample"
+    },
+    {
+      "id": "relatedToDimension",
+      "domain": "CanonicalEmotion",
+      "range": "DimensionLevel"
+    },
+    {
+      "id": "auxiliaryRelatedToDimension",
+      "domain": "AuxiliaryEmotion",
+      "range": "DimensionLevel"
+    },
+    {
+      "id": "mapsToCanonicalEmotion",
+      "domain": "AuxiliaryEmotion",
+      "range": "CanonicalEmotion"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "joy",
+      "class": "CanonicalEmotion",
+      "label": "Joy"
+    },
+    {
+      "id": "sadness",
+      "class": "CanonicalEmotion",
+      "label": "Sadness"
+    },
+    {
+      "id": "anger",
+      "class": "CanonicalEmotion",
+      "label": "Anger"
+    },
+    {
+      "id": "fear",
+      "class": "CanonicalEmotion",
+      "label": "Fear"
+    },
+    {
+      "id": "disgust",
+      "class": "CanonicalEmotion",
+      "label": "Disgust"
+    },
+    {
+      "id": "surprise",
+      "class": "CanonicalEmotion",
+      "label": "Surprise"
+    },
+    {
+      "id": "neutral",
+      "class": "CanonicalEmotion",
+      "label": "Neutral"
+    },
+    {
+      "id": "calm",
+      "class": "AuxiliaryEmotion",
+      "label": "Calm"
+    },
+    {
+      "id": "contempt",
+      "class": "AuxiliaryEmotion",
+      "label": "Contempt"
+    },
+    {
+      "id": "excited",
+      "class": "AuxiliaryEmotion",
+      "label": "Excited"
+    },
+    {
+      "id": "frustrated",
+      "class": "AuxiliaryEmotion",
+      "label": "Frustrated"
+    },
+    {
+      "id": "non-face",
+      "class": "AuxiliaryEmotion",
+      "label": "Non-Face"
+    },
+    {
+      "id": "other",
+      "class": "AuxiliaryEmotion",
+      "label": "Other"
+    },
+    {
+      "id": "unknown",
+      "class": "AuxiliaryEmotion",
+      "label": "Unknown"
+    },
+    {
+      "id": "valence",
+      "class": "AffectDimension",
+      "label": "Valence"
+    },
+    {
+      "id": "arousal",
+      "class": "AffectDimension",
+      "label": "Arousal"
+    },
+    {
+      "id": "positive-valence",
+      "class": "DimensionLevel",
+      "label": "Positive Valence"
+    },
+    {
+      "id": "negative-valence",
+      "class": "DimensionLevel",
+      "label": "Negative Valence"
+    },
+    {
+      "id": "high-arousal",
+      "class": "DimensionLevel",
+      "label": "High Arousal"
+    },
+    {
+      "id": "low-arousal",
+      "class": "DimensionLevel",
+      "label": "Low Arousal"
+    }
+  ],
+  "links": [
+    {
+      "source": "joy",
+      "predicate": "relatedToDimension",
+      "target": "positive-valence"
+    },
+    {
+      "source": "joy",
+      "predicate": "relatedToDimension",
+      "target": "high-arousal"
+    },
+    {
+      "source": "sadness",
+      "predicate": "relatedToDimension",
+      "target": "negative-valence"
+    },
+    {
+      "source": "sadness",
+      "predicate": "relatedToDimension",
+      "target": "low-arousal"
+    },
+    {
+      "source": "anger",
+      "predicate": "relatedToDimension",
+      "target": "negative-valence"
+    },
+    {
+      "source": "anger",
+      "predicate": "relatedToDimension",
+      "target": "high-arousal"
+    },
+    {
+      "source": "fear",
+      "predicate": "relatedToDimension",
+      "target": "negative-valence"
+    },
+    {
+      "source": "fear",
+      "predicate": "relatedToDimension",
+      "target": "high-arousal"
+    },
+    {
+      "source": "disgust",
+      "predicate": "relatedToDimension",
+      "target": "negative-valence"
+    },
+    {
+      "source": "surprise",
+      "predicate": "relatedToDimension",
+      "target": "high-arousal"
+    },
+    {
+      "source": "neutral",
+      "predicate": "relatedToDimension",
+      "target": "low-arousal"
+    },
+    {
+      "source": "calm",
+      "predicate": "relatedToDimension",
+      "target": "positive-valence"
+    },
+    {
+      "source": "calm",
+      "predicate": "auxiliaryRelatedToDimension",
+      "target": "positive-valence"
+    },
+    {
+      "source": "calm",
+      "predicate": "auxiliaryRelatedToDimension",
+      "target": "low-arousal"
+    },
+    {
+      "source": "contempt",
+      "predicate": "auxiliaryRelatedToDimension",
+      "target": "negative-valence"
+    },
+    {
+      "source": "excited",
+      "predicate": "auxiliaryRelatedToDimension",
+      "target": "high-arousal"
+    },
+    {
+      "source": "frustrated",
+      "predicate": "auxiliaryRelatedToDimension",
+      "target": "negative-valence"
+    },
+    {
+      "source": "frustrated",
+      "predicate": "auxiliaryRelatedToDimension",
+      "target": "high-arousal"
+    }
+  ]
+}
